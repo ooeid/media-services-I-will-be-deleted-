@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الخدمة - إنشاء دعوى  </title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. Global Reset & Base Styles --- */
+        :root {
+            --primary-green: #008a62;
+            --primary-green-dark: #006a4d;
+            --light-green-bg: #e6f5f0;
+            --light-green-border: #b3dfc9;
+            --text-primary: #222;
+            --text-secondary: #555;
+            --text-light: #777;
+            --border-color: #eee;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4, h5, h6, p, ol, ul {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- 2. Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .service-layout {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile-first: single column */
+            gap: 24px;
+        }
+
+        .service-content {
+            background-color: var(--bg-white);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .service-sidebar {
+            /* Sidebar itself is just a container, styling is on children */
+        }
+
+        /* Desktop Layout: 2 columns (Main content on right, Sidebar on left) */
+        @media (min-width: 992px) {
+            .service-layout {
+                /* In RTL: 1fr (right) | 340px (left) */
+                grid-template-columns: 1fr 340px; 
+            }
+        }
+
+        /* --- 3. Main Content (Right Side) --- */
+        
+        /* Breadcrumbs */
+        .breadcrumbs {
+            margin-bottom: 16px;
+        }
+        .breadcrumbs-list {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .breadcrumbs-item {
+            display: flex;
+            align-items: center;
+        }
+        .breadcrumbs-item:not(:last-child)::after {
+            content: '>';
+            margin: 0 8px;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+        .breadcrumbs-item:last-child .breadcrumbs-link {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .breadcrumbs-link {
+            color: var(--text-secondary);
+        }
+        .breadcrumbs-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Service Header */
+        .service-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: var(--light-green-bg);
+            border: 1px solid var(--light-green-border);
+            color: var(--primary-green-dark);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* Service Description */
+        .service-description {
+            margin-top: 24px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .service-tabs {
+            margin-top: 32px;
+        }
+        .tab-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .tab-link {
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transform: translateY(2px);
+            transition: all 0.2s ease-in-out;
+        }
+        .tab-link.active {
+            color: var(--primary-green);
+            border-bottom-color: var(--primary-green);
+        }
+        .tab-link:hover:not(.active) {
+            color: var(--text-primary);
+        }
+
+        .tab-content-container {
+            padding-top: 24px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+        /* --- 4. Sidebar (Left Side) --- */
+
+        /* Start Button */
+        .btn-start-service {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background-color: var(--primary-green);
+            color: var(--bg-white);
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 138, 98, 0.2);
+        }
+        .btn-start-service:hover {
+            background-color: var(--primary-green-dark);
+        }
+        .btn-start-service .icon {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2;
+        }
+
+        /* Info Boxes */
+        .info-box-list {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .info-box {
+            display: flex;
+            align-items: start;
+            gap: 16px;
+            padding: 16px;
+        }
+        .info-box:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .info-box .icon {
+            width: 24px;
+            height: 24px;
+            color: var(--primary-green);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        .info-box-text h4 {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .info-box-text p, .info-box-text .value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        .info-box-text .target-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .info-box-text .target-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="service-layout">
+            
+            <main class="service-content">
+                
+                <nav aria-label="breadcrumb" class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item"><a href="#" class="breadcrumbs-link">الرئيسية</a></li>
+                        <li class="breadcrumbs-item"><a href="#" class="breadcrumbs-link">خدمات الوزارة</a></li>
+                        <li class="breadcrumbs-item"><a href="#" class="breadcrumbs-link">خدمات الإعلامية </a></li>
+                        <li class="breadcrumbs-item"><a href="#" class="breadcrumbs-link" aria-current="page">إنشاء دعوى</a></li>
+                    </ol>
+                </nav>
+
+                <header class="service-header">
+                    <h1>نشاء دعوى   </h1>
+                    <div class="service-tags">
+                        <span class="tag">قطاع الإعلام</span>
+                    </div>
+                </header>
+
+                <p class="service-description">
+                    يتيح نظام رفع الدعاوى القضائية الإعلامية للمستفيدين تقديم دعاواهم المتعلقة بالمخالفات أو النزاعات الإعلامية بطريقة إلكترونية سهلة وآمنة. يهدف النظام إلى تسريع الإجراءات وتحسين كفاءة التواصل بين المستفيدين والجهات المختصة، بما يضمن الشفافية والدقة في معالجة القضايا، ويعزز من جودة الخدمات العدلية في القطاع الإعلامي.ة.
+                </p>
+
+                <section class="service-tabs">
+                    <nav class="tab-navigation" role="tablist">
+                        <button class="tab-link active" id="btn-tab-1" data-tab="tab-1" role="tab" aria-selected="true" aria-controls="tab-1">الخطوات</button>
+                        <button class="tab-link" id="btn-tab-2" data-tab="tab-2" role="tab" aria-selected="false" aria-controls="tab-2">شروط الاستخدام</button>
+                        <button class="tab-link" id="btn-tab-3" data-tab="tab-3" role="tab" aria-selected="false" aria-controls="tab-3">المستندات المطلوبة</button>
+                        <button class="tab-link" id="btn-tab-4" data-tab="tab-4" role="tab" aria-selected="false" aria-controls="tab-4">الأسئلة الشائعة</button>
+                    </nav>
+
+                    <div class="tab-content-container">
+                        <div id="tab-1" class="tab-content active" role="tabpanel" aria-labelledby="btn-tab-1">
+                            <h3>خطوات تنفيذ الخدمة</h3>
+                            <p> :مثال</p>
+                            <p>1. قم بتسجيل الدخول إلى بوابة الخدمات الإلكترونية.</p>
+                            <p>2. اختر خدمة "حجز موعد".</p>
+                            <p>3. حدد الفئة (أفراد أو منشآت).</p>
+                            <p>4. اختر المنطقة والمدينة والفرع المطلوب.</p>
+                            <p>5. حدد سبب الزيارة (الخدمة المطلوبة).</p>
+                            <p>6. اختر التاريخ والوقت المناسب لك من المواعيد المتاحة.</p>
+                            <p>7. قم بتأكيد الحجز.</p>
+                            <p>8. ستصلك رسالة نصية بتفاصيل الموعد.</p>
+                        </div>
+                        <div id="tab-2" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-2">
+                            <h3>شروط الاستخدام</h3>
+                               <p> :مثال</p>
+                            <p>1. يجب أن يكون للمستفيد حساب مفعل في البوابة الإلكترونية.</p>
+                            <p>2. الالتزام بالحضور في الوقت المحدد.</p>
+                            <p>3. إحضار إثبات الهوية (هوية وطنية / إقامة) سارية المفعول.</p>
+                            <p>4. في حال عدم التمكن من الحضور، يجب إلغاء الموعد قبل 24 ساعة على الأقل لإتاحة الفرصة لمستفيد آخر.</p>
+                        </div>
+                        <div id="tab-3" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-3">
+                            <p>يتم توضيح المستندات المطلوبة لكل خدمة أثناء حجز الموعد الالكتروني.</p>
+                        </div>
+                        <div id="tab-4" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-4">
+                            <h3>أسئلة شائعة</h3>
+                            <p><strong>س: هل يمكنني تعديل موعدي؟</strong></p>
+                            <p>ج: نعم، يمكنك إلغاء الموعد الحالي وحجز موعد جديد.</p>
+                            <br>
+                            <p><strong>س: ماذا أفعل إذا تأخرت عن موعدي؟</strong></p>
+                            <p>ج: في حال التأخر لأكثر من 15 دقيقة، قد يتم إلغاء الموعد تلقائيًا ويتوجب عليك حجز موعد جديد.</p>
+                            <br>
+                            <p><strong>س: هل الخدمة مجانية؟</strong></p>
+                            <p>ج: نعم، خدمة حجز المواعيد مجانية بالكامل.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <aside class="service-sidebar">
+                
+                <a href="#" class="btn-start-service">
+                    <span>رابط الخدمة</span>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+                    </svg>                      
+                </a>
+
+                <div class="info-box-list">
+                    
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>تاريخ إصدار الخدمة</h4>
+                            <p>09 ربيع الآخر 1447 - 01 أكتوبر 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.003c0 1.113.285 2.16.786 3.07M15 19.128c.331.18.68.324 1.05.438M7.5 14.25c0-1.113-.285-2.16-.786-3.07M7.5 14.25v.003c0 1.113.285 2.16.786 3.07M7.5 14.25c.331.18.68.324 1.05.438M7.5 14.25c-1.113 0-2.16-.285-3.07-.786M7.5 14.25c1.113 0 2.16.285 3.07.786m0 0v.003c0 .621-.149 1.221-.424 1.768M9.75 8.25c0-1.244-1.006-2.25-2.25-2.25S5.25 7.006 5.25 8.25s1.006 2.25 2.25 2.25S9.75 9.494 9.75 8.25Zm11.25 0c0-1.244-1.006-2.25-2.25-2.25s-2.25 1.006-2.25 2.25s1.006 2.25 2.25 2.25 2.25-1.006 2.25-2.25Z" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>الفئة المستفيدة</h4>
+                            <div class="value target-tags">
+                                <span class="target-tag">أفراد</span>
+                                <span class="target-tag">القطاع الخاص</span>
+                                <span class="target-tag">الجهات الحكومية </span>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>مدة الخدمة</h4>
+                            <p class="value">فورية</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-1.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>قنوات الخدمة</h4>
+                            <p class="value">البوابة الإلكترونية<br>موقع وزارة الإعلام </p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.75A.75.75 0 0 1 3 4.5h.75m0 0v.75A.75.75 0 0 1 3 6h-.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>رسوم الخدمة</h4>
+                            <p class="value">مجانية</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>الأسئلة الشائعة</h4>
+                            <p class="value"><a href="#">الأسئلة الشائعة</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>لغة تقديم الخدمة</h4>
+                            <p class="value">العربية</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        <div class="info-box-text">
+                            <h4>دليل الخدمة</h4>
+                            <p class="value"><a href="#">دليل الخدمة</a></p>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const tabId = link.getAttribute('data-tab');
+
+                    // Update tab links
+                    tabLinks.forEach(item => {
+                        item.classList.remove('active');
+                        item.setAttribute('aria-selected', 'false');
+                    });
+                    link.classList.add('active');
+                    link.setAttribute('aria-selected', 'true');
+
+                    // Update tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
